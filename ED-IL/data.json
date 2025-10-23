@@ -1,0 +1,64 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "education": "B.Tech - CS",
+      "skills": [
+        "Python",
+        "Flask"
+      ],
+      "resume": null,
+      "notifications": [],
+      "notifications_unread": 0
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "education": "B.Sc - IT",
+      "skills": [
+        "Java",
+        "SQL"
+      ],
+      "resume": null,
+      "notifications": [],
+      "notifications_unread": 0
+    }
+  ],
+  "internships": [
+    {
+      "company": "Acme Corp",
+      "title": "Backend Intern",
+      "skills": [
+        "Python",
+        "Flask"
+      ],
+      "openings": 1,
+      "apps": [],
+      "app_ids": [],
+      "selected_ids": [],
+      "created_at": "2025-10-23T07:39:11.417633"
+    },
+    {
+      "company": "DataWorks",
+      "title": "Data Analyst Intern",
+      "skills": [
+        "SQL",
+        "Pandas"
+      ],
+      "openings": 2,
+      "apps": [],
+      "app_ids": [],
+      "selected_ids": [],
+      "created_at": "2025-10-23T07:39:11.417612"
+    }
+  ],
+  "blogs": [
+    {
+      "title": "Welcome",
+      "body": "This is the platform blog. Share internship tips and news here.",
+      "author": "Admin",
+      "time": "2025-10-23T07:39:11.417639"
+    }
+  ]
+}

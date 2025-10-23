@@ -1,0 +1,479 @@
+{% extends "base.html" %}
+
+{% block title %}Internship Listings - Smart Internship Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div class="mb-3 mb-md-0">
+                    <h1 class="h3 mb-2 fw-bold">Internship Listings</h1>
+                    <p class="text-muted mb-0">Discover exciting internship opportunities from top companies</p>
+                </div>
+                <div>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Post New Internship
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter and Search Section -->
+    <div class="filter-section">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="input-group">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control" id="searchInternships" placeholder="Search internships by title, company, or skills...">
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row g-2">
+                    <div class="col-6">
+                        <select class="form-select">
+                            <option selected>All Locations</option>
+                            <option>Remote</option>
+                            <option>On-site</option>
+                            <option>Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <select class="form-select">
+                            <option selected>All Durations</option>
+                            <option>1-3 months</option>
+                            <option>3-6 months</option>
+                            <option>6+ months</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Filters Toggle -->
+        <div class="row">
+            <div class="col-12">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilters">
+                    <i class="bi bi-funnel me-2"></i>Advanced Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Collapsible Advanced Filters -->
+        <div class="collapse mt-3" id="advancedFilters">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="filter-title">Skills Required</div>
+                    <div class="form-check">
+                        <input class="form-check-input filter-checkbox" type="checkbox" value="python" id="skill1" data-filter-type="skills">
+                        <label class="form-check-label" for="skill1">Python</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input filter-checkbox" type="checkbox" value="javascript" id="skill2" data-filter-type="skills">
+                        <label class="form-check-label" for="skill2">JavaScript</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input filter-checkbox" type="checkbox" value="react" id="skill3" data-filter-type="skills">
+                        <label class="form-check-label" for="skill3">React</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input filter-checkbox" type="checkbox" value="java" id="skill4" data-filter-type="skills">
+                        <label class="form-check-label" for="skill4">Java</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="filter-title">Compensation</div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="comp1">
+                        <label class="form-check-label" for="comp1">Paid</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="comp2">
+                        <label class="form-check-label" for="comp2">Unpaid</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="comp3">
+                        <label class="form-check-label" for="comp3">Stipend Available</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="filter-title">Start Date</div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="date1">
+                        <label class="form-check-label" for="date1">Immediate</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="date2">
+                        <label class="form-check-label" for="date2">Within 1 Month</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="date3">
+                        <label class="form-check-label" for="date3">Flexible</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="filter-title">Company Size</div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="size1">
+                        <label class="form-check-label" for="size1">Startup (1-50)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="size2">
+                        <label class="form-check-label" for="size2">Medium (51-500)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="size3">
+                        <label class="form-check-label" for="size3">Enterprise (500+)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Count and Sort -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <p class="text-muted mb-0">Showing <strong>24</strong> internship opportunities</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="btn-group" role="group">
+                <input type="radio" class="btn-check" name="sortOptions" id="sortRecent" checked>
+                <label class="btn btn-outline-secondary btn-sm" for="sortRecent">Most Recent</label>
+                
+                <input type="radio" class="btn-check" name="sortOptions" id="sortRelevant">
+                <label class="btn btn-outline-secondary btn-sm" for="sortRelevant">Most Relevant</label>
+                
+                <input type="radio" class="btn-check" name="sortOptions" id="sortDeadline">
+                <label class="btn btn-outline-secondary btn-sm" for="sortDeadline">Deadline</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Internship Cards Grid -->
+    <div class="row g-4">
+        <!-- Internship Card 1 -->
+        <div class="col-md-6">
+            <div class="card internship-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="company-logo">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span class="badge bg-success">Open</span>
+                    </div>
+                    <h5 class="internship-title">Software Development Intern</h5>
+                    <p class="internship-company"><i class="bi bi-building me-2"></i>TechCorp Inc.</p>
+                    
+                    <div class="internship-meta">
+                        <div class="meta-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Hybrid - LA</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span>3 months</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-currency-dollar"></i>
+                            <span>$1500/month</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-3">
+                        Learn SEO, social media marketing, and content creation. Help grow our clients' online presence.
+                    </p>
+                    
+                    <div class="mb-3">
+                        <span class="skill-badge">SEO</span>
+                        <span class="skill-badge">Social Media</span>
+                        <span class="skill-badge">Analytics</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Posted 1 week ago
+                        </small>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="bi bi-arrow-right me-1"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav aria-label="Internship listings pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">4</a></li>
+            <li class="page-item">
+                <a class="page-link" href="#">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
+{% endblock %}
+                        <div class="meta-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Remote</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span>3-6 months</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-currency-dollar"></i>
+                            <span>Paid</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-3">
+                        Join our dynamic team to work on cutting-edge web applications. Perfect opportunity for computer science students.
+                    </p>
+                    
+                    <div class="mb-3">
+                        <span class="skill-badge">Python</span>
+                        <span class="skill-badge">Django</span>
+                        <span class="skill-badge">React</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Posted 2 days ago
+                        </small>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="bi bi-arrow-right me-1"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Internship Card 2 -->
+        <div class="col-md-6">
+            <div class="card internship-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="company-logo">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span class="badge bg-success">Open</span>
+                    </div>
+                    <h5 class="internship-title">Data Science Intern</h5>
+                    <p class="internship-company"><i class="bi bi-building me-2"></i>DataSoft Solutions</p>
+                    
+                    <div class="internship-meta">
+                        <div class="meta-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Hybrid - NYC</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span>6 months</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-currency-dollar"></i>
+                            <span>$2000/month</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-3">
+                        Work with real-world datasets and machine learning models. Great for students interested in AI and analytics.
+                    </p>
+                    
+                    <div class="mb-3">
+                        <span class="skill-badge">Python</span>
+                        <span class="skill-badge">Machine Learning</span>
+                        <span class="skill-badge">SQL</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Posted 1 week ago
+                        </small>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="bi bi-arrow-right me-1"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Internship Card 3 -->
+        <div class="col-md-6">
+            <div class="card internship-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="company-logo">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span class="badge bg-success">Open</span>
+                    </div>
+                    <h5 class="internship-title">UI/UX Design Intern</h5>
+                    <p class="internship-company"><i class="bi bi-building me-2"></i>WebDesign Pro</p>
+                    
+                    <div class="internship-meta">
+                        <div class="meta-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Remote</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span>3 months</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-currency-dollar"></i>
+                            <span>Stipend</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-3">
+                        Create beautiful, user-friendly interfaces for web and mobile applications. Portfolio required.
+                    </p>
+                    
+                    <div class="mb-3">
+                        <span class="skill-badge">Figma</span>
+                        <span class="skill-badge">Adobe XD</span>
+                        <span class="skill-badge">Prototyping</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Posted 3 days ago
+                        </small>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="bi bi-arrow-right me-1"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Internship Card 4 -->
+        <div class="col-md-6">
+            <div class="card internship-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="company-logo">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span class="badge bg-warning">Closing Soon</span>
+                    </div>
+                    <h5 class="internship-title">Cloud Engineer Intern</h5>
+                    <p class="internship-company"><i class="bi bi-building me-2"></i>CloudTech Systems</p>
+                    
+                    <div class="internship-meta">
+                        <div class="meta-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>On-site - SF</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span>6 months</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-currency-dollar"></i>
+                            <span>$3000/month</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-3">
+                        Gain hands-on experience with AWS, Azure, and modern cloud infrastructure. Mentorship included.
+                    </p>
+                    
+                    <div class="mb-3">
+                        <span class="skill-badge">AWS</span>
+                        <span class="skill-badge">Docker</span>
+                        <span class="skill-badge">Kubernetes</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Deadline: Oct 25
+                        </small>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="bi bi-arrow-right me-1"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Internship Card 5 -->
+        <div class="col-md-6">
+            <div class="card internship-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="company-logo">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span class="badge bg-success">Open</span>
+                    </div>
+                    <h5 class="internship-title">Mobile App Development Intern</h5>
+                    <p class="internship-company"><i class="bi bi-building me-2"></i>AppInnovators</p>
+                    
+                    <div class="internship-meta">
+                        <div class="meta-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Remote</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-clock"></i>
+                            <span>4 months</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="bi bi-currency-dollar"></i>
+                            <span>Paid</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-3">
+                        Build cross-platform mobile applications using React Native. Work on real client projects.
+                    </p>
+                    
+                    <div class="mb-3">
+                        <span class="skill-badge">React Native</span>
+                        <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">Mobile UI</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Posted 5 days ago
+                        </small>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="bi bi-arrow-right me-1"></i>Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Internship Card 6 -->
+        <div class="col-md-6">
+            <div class="card internship-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="company-logo">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span class="badge bg-success">Open</span>
+                    </div>
+                    <h5 class="internship-title">Digital Marketing Intern</h5>
+                    <p class="internship-company"><i class="bi bi-building me-2"></i>Marketing Maven</p>
+                    
+                    <div class="internship-meta">
